@@ -35,7 +35,10 @@ class RestTimerService : Service() {
         override fun run() {
             if (!running) return
             remaining = ((endAt - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0L)
-            if (remaining <= 0L) finishTimer() else handler.postDelayed(this, 500L)
+            if (remaining <= 0L) finishTimer() else {
+                updateTimerNotification()
+                handler.postDelayed(this, 1000L)
+            }
         }
     }
 
@@ -121,11 +124,11 @@ class RestTimerService : Service() {
             .putString("state", state).putLong("remaining", remaining).putLong("endAt", endAt).apply()
     }
 
-    private fun showTimerNotification() {
-        val builder = NotificationCompat.Builder(this, CHANNEL_ID)
+    private fun buildTimerNotification(): Notification {
+        return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("Descanso do treino")
-            .setContentText("Tempo restante")
+            .setContentText("Restam " + formatTime(remaining))
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -133,9 +136,15 @@ class RestTimerService : Service() {
             .setContentIntent(appPendingIntent())
             .addAction(android.R.drawable.ic_media_pause, "Pausar", servicePendingIntent(ACTION_PAUSE, 1))
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Encerrar", servicePendingIntent(ACTION_STOP, 2))
-        if (Build.VERSION.SDK_INT >= 24) builder.setWhen(endAt).setUsesChronometer(true).setChronometerCountDown(true)
-        else builder.setContentText("Restam " + formatTime(remaining))
-        startForegroundCompat(builder.build())
+            .build()
+    }
+
+    private fun showTimerNotification() {
+        startForegroundCompat(buildTimerNotification())
+    }
+
+    private fun updateTimerNotification() {
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, buildTimerNotification())
     }
 
     private fun showPausedNotification() {
