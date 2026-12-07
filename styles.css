@@ -1442,3 +1442,28 @@ html[data-layout="pages"] #dashboard .shortcuts {
 /* Seções desativadas: ocultas também contra links antigos. */
 #food.page,#water.page,#habits.page{display:none!important}
 .routine-actions [data-edit-routine]{font-weight:800;}
+
+
+/* v69 — ocultação definitiva das áreas não utilizadas e ação de edição visível */
+html[data-layout="pages"] #food,
+html[data-layout="pages"] #water,
+html[data-layout="pages"] #habits,
+html[data-layout="pages"] #weekly,
+html[data-layout="pages"] .app-navigation [data-page="food"],
+html[data-layout="pages"] .app-navigation [data-page="water"],
+html[data-layout="pages"] .app-navigation [data-page="habits"],
+html[data-layout="pages"] .app-navigation [data-page="weekly"],
+html[data-layout="pages"] #dashboard [data-page="food"],
+html[data-layout="pages"] #dashboard [data-page="water"],
+html[data-layout="pages"] #dashboard [data-page="habits"],
+html[data-layout="pages"] #dashboard [data-page="weekly"] { display:none !important; }
+html[data-layout="pages"] #app main .page:not(#dashboard):not(#workout):not(#community):not(#friend-profile-page):not(#profile-page) { display:none !important; }
+html[data-layout="pages"] #app main .page#dashboard.active,
+html[data-layout="pages"] #app main .page#workout.active,
+html[data-layout="pages"] #app main .page#community.active,
+html[data-layout="pages"] #app main .page#friend-profile-page.active,
+html[data-layout="pages"] #app main .page#profile-page.active { display:block !important; }
+html[data-layout="pages"] #routine-list .routine-row { display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; }
+html[data-layout="pages"] #routine-list .routine-actions { display:flex !important; flex-wrap:wrap !important; gap:7px !important; width:100% !important; }
+html[data-layout="pages"] #routine-list .routine-actions [data-edit-routine] { display:inline-flex !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; }
+@media(min-width:700px){html[data-layout="pages"] #routine-list .routine-actions{width:auto!important}}
