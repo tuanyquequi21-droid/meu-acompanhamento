@@ -1438,3 +1438,7 @@ html[data-layout="pages"] #dashboard .shortcuts {
 
 /* Painel simplificado sem cartões de alimentação, água ou hábitos */
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Seções desativadas: ocultas também contra links antigos. */
+#food.page,#water.page,#habits.page{display:none!important}
+.routine-actions [data-edit-routine]{font-weight:800;}
