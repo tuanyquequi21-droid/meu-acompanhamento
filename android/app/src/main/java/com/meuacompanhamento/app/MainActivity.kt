@@ -26,6 +26,7 @@ class MainActivity : Activity() {
     private val appUrl = "https://tuanyquequi21-droid.github.io/meu-acompanhamento/"
     private val notificationPermissionRequest = 4201
     private var pendingRestSeconds: Int? = null
+    private var lastPausedAt: Long = 0L
 
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +54,8 @@ class MainActivity : Activity() {
         webView.settings.javaScriptEnabled = true
         webView.addJavascriptInterface(RestTimerBridge(), "AndroidRestTimer")
         webView.settings.domStorageEnabled = true
+        // Always revalidate remote web assets so published site updates reach the installed APK.
+        webView.settings.cacheMode = android.webkit.WebSettings.LOAD_NO_CACHE
         webView.settings.databaseEnabled = true
         webView.settings.allowFileAccess = false
         webView.settings.allowContentAccess = true
@@ -87,7 +90,8 @@ class MainActivity : Activity() {
             }
         }
         setContentView(webView)
-        if (savedInstanceState == null) webView.loadUrl(appUrl) else webView.restoreState(savedInstanceState)
+        // The APK is a remote WebView shell; never restore an old page snapshot.
+        webView.loadUrl(appUrl)
     }
 
 
@@ -153,9 +157,19 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(outState)
     }
 
+    override fun onPause() {
+        lastPausedAt = System.currentTimeMillis()
+        super.onPause()
+    }
+
     override fun onResume() {
         super.onResume()
         if (::webView.isInitialized) {
+            // Refresh after returning to the app, without interrupting short permission/file-picker flows.
+            if (lastPausedAt > 0L && System.currentTimeMillis() - lastPausedAt > 60_000L) {
+                webView.loadUrl(appUrl)
+            }
+            lastPausedAt = 0L
             webView.postDelayed({
                 webView.evaluateJavascript("window.__maSyncRestTimer && window.__maSyncRestTimer()", null)
             }, 250)
