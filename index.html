@@ -76,4 +76,26 @@
   });;
 })();
 </script>
+<script>
+(function(){
+  var MAX_WAIT=12000, recovered=false;
+  function reveal(message){
+    var boot=document.getElementById('boot-screen'), auth=document.getElementById('auth'), app=document.getElementById('app');
+    if(!boot||boot.classList.contains('hide')||!boot.isConnected||recovered)return;
+    recovered=true;
+    boot.style.display='none';boot.classList.add('hide');
+    if(app&&app.classList.contains('hide')&&auth)auth.classList.remove('hide');
+    var status=document.getElementById('auth-msg');
+    if(status)status.textContent=message||'A inicialização está demorando. Você pode tentar entrar novamente; seus dados continuam salvos.';
+  }
+  window.setTimeout(function(){reveal('A conexão está demorando mais que o esperado. A tela de acesso foi liberada para você tentar novamente.')},MAX_WAIT);
+  window.addEventListener('error',function(e){
+    if(e&&e.target&&e.target!==window&&e.target.tagName==='SCRIPT')
+      window.setTimeout(function(){reveal('Um recurso não carregou. A tela de acesso foi liberada; atualize a página se necessário.')},0);
+  },true);
+  window.addEventListener('unhandledrejection',function(e){
+    window.setTimeout(function(){reveal('Não foi possível concluir a inicialização. Tente entrar novamente ou atualize a página.')},0);
+  });
+})();
+</script>
 <script src="./diagnostics.js?v=1"></script><script type="module" src="./app.js?v=76"></script><script type="module" src="./weekly-planner.js?v=52"></script></body></html>
