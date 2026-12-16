@@ -1,11 +1,10 @@
 // Visualizador 3D de anatomia — Open Anatomy 3D (CC BY 4.0).
 // Modelo ilustrativo: o destaque representa estímulo registrado no treino, não hipertrofia medida.
-const THREE_URL='https://esm.sh/three@0.170.0';
-const [THREE, {GLTFLoader}, {MeshoptDecoder}, {OrbitControls}] = await Promise.all([
-  import(THREE_URL),
-  import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js?external=three'),
-  import('https://esm.sh/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js?external=three'),
-  import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js?external=three')
+const THREE=await import('three');
+const [{GLTFLoader},{MeshoptDecoder},{OrbitControls}]=await Promise.all([
+  import('three/addons/loaders/GLTFLoader.js'),
+  import('three/addons/libs/meshopt_decoder.module.js'),
+  import('three/addons/controls/OrbitControls.js')
 ]);
 const MODEL_BASE='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-';
 const ATTRIBUTION='Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/';
@@ -116,8 +115,7 @@ function build(host,exercises,sex){
  renderer.domElement.addEventListener('pointerup',event=>{
   if(!state.root)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);
   const hits=raycaster.intersectObject(state.root,true);const hit=hits.find(h=>h.object.isMesh);if(!hit)return;
-  let node=hit.object;while(node&&node.parent!==state.root&&node.parent)node=node.parent;
-  const key=node?.name||hit.object.name;const known=Object.entries(meshKeys).find(([,keys])=>keys.includes(key));
+  const key=hit.object.name;const known=Object.entries(meshKeys).find(([,keys])=>keys.includes(key));
   const title=known?muscleNames[known[0]]:key.replace(/_/g,' ');
   host.querySelector('.ma3d-info').textContent=title+(known&&state.counts?.[known[0]]?' · '+state.counts[known[0]]+' exercício(s) registrado(s)':' · sem estímulo registrado no período');
  });
