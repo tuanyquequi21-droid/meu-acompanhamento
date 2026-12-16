@@ -1498,5 +1498,5 @@ html[data-layout="pages"] #routine-list .routine-actions [data-edit-routine] { d
 .ma3d-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
 .ma3d-low{background:#b9e8ce}.ma3d-mid{background:#d5a17a}.ma3d-high{background:#e16b3d}
 .ma3d-disclaimer{margin:8px 0;color:var(--muted,#68766e);font-size:10px;line-height:1.5}
-.ma3d-credit{display:block;margin-top:8px;color:var(--muted,#7a8580);font-size:8px;line-height:1.4;overflow-wrap:anywhere}
+.ma3d-credit{display:block;margin-top:8px;color:var(--muted,#7a8580);font-size:9px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:520px){.ma3d-toolbar{align-items:stretch}.ma3d-toolbar button{padding:8px 10px;font-size:11px}.ma3d-stage{height:410px;min-height:410px}}
