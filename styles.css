@@ -1482,3 +1482,21 @@ html[data-layout="pages"] #routine-list .routine-actions [data-edit-routine] { d
 .routine-add-series{width:100%;margin:4px 0 8px}
 .routine-exercise-editor>small{display:block;margin-top:5px}
 @media(min-width:560px){.routine-series-row{grid-template-columns:auto minmax(90px,1fr) minmax(90px,1fr) auto}.routine-series-row>b{grid-column:auto}.routine-remove-series{grid-column:auto;align-self:end}}
+
+
+/* Visualizador anatômico 3D — Open Anatomy 3D */
+.ma3d-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ma3d-sex,.ma3d-views{display:flex;gap:6px;flex-wrap:wrap}
+.ma3d-toolbar button{border:1px solid var(--line,#dce5df);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#26382e);padding:8px 12px;font-size:12px;font-weight:700}
+.ma3d-toolbar button[aria-pressed="true"]{background:#e4f3e9;border-color:#75b88e;color:#236b42}
+.ma3d-stage{position:relative;width:100%;height:clamp(340px,68vw,540px);min-height:340px;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 42%,#f2f5f2 0%,#e8eeea 58%,#e1e8e3 100%);touch-action:pan-y}
+.ma3d-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ma3d-loading{position:absolute;z-index:2;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#4b6555;font-size:13px;font-weight:700;pointer-events:none}
+.ma3d-info{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:9px 12px;border-radius:12px;background:#ffffffdc;color:#344b3d;font-size:11px;line-height:1.45;text-align:center;pointer-events:none}
+.ma3d-legend{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px;font-size:10px;color:var(--muted,#68766e)}
+.ma3d-legend span{display:flex;align-items:center;gap:5px}
+.ma3d-dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.ma3d-low{background:#b9e8ce}.ma3d-mid{background:#d5a17a}.ma3d-high{background:#e16b3d}
+.ma3d-disclaimer{margin:8px 0;color:var(--muted,#68766e);font-size:10px;line-height:1.5}
+.ma3d-credit{display:block;margin-top:8px;color:var(--muted,#7a8580);font-size:8px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:520px){.ma3d-toolbar{align-items:stretch}.ma3d-toolbar button{padding:8px 10px;font-size:11px}.ma3d-stage{height:410px;min-height:410px}}
