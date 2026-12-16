@@ -7,7 +7,7 @@ const [{GLTFLoader},{MeshoptDecoder},{OrbitControls}]=await Promise.all([
   import('three/addons/controls/OrbitControls.js')
 ]);
 const MODEL_BASE='https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-';
-const ATTRIBUTION='Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0); female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); female body: MakeHuman (CC0). Modified by open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0. Licence: https://creativecommons.org/licenses/by/4.0/';
+const ATTRIBUTION='Anatomia baseada em BodyParts3D © The Database Center for Life Science (CC BY 4.0); órgãos femininos: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0); corpo feminino: MakeHuman (CC0). Modificada por <a href="https://github.com/MervinR07/open-anatomy-3d" target="_blank" rel="noopener">Open Anatomy 3D</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Licença CC BY 4.0</a> · <a href="https://github.com/MervinR07/open-anatomy-3d/blob/main/ATTRIBUTION.md" target="_blank" rel="noopener">Créditos completos</a>.';
 const muscleNames={
  chest:'Peitoral',back:'Costas',shoulders:'Ombros',arms:'Braços',abs:'Abdômen',
  glutes:'Glúteos',quads:'Quadríceps',hamstrings:'Posterior da coxa',calves:'Panturrilhas',adductors:'Adutores'
