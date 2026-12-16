@@ -28,8 +28,8 @@ function normalize(value) {
 }
 function detectSource(value) {
   const s = normalize(value).toLocaleLowerCase();
-  if (!s || /[ãõáéíóúâêôç]/i.test(s) && /\b(o|a|os|as|um|uma|para|com|não|que|de|do|da|em|por)\b/.test(s)) return "pt";
-  if (/[ñ¿¡]/i.test(s) || /\b(el|los|las|una|uno|para|con|desde|mantén|mantenga|realiza|coloca|mantenga|durante|espalda|rodillas|hombros|cadera|piernas|glúteos)\b/.test(s)) return "es";
+  if (!s || /\b(você|não|mantenha|posição|joelho|cotovelo|quadril|costas|peito|braços|pernas|séries|repetições|equipamento|alongamento|agachamento|supino|remada|cadeira|máquina)\b/.test(s)) return "pt";
+  if (/[ñ¿¡]/i.test(s) || /\b(el|los|las|una|uno|para|con|desde|mantén|mantenga|realiza|coloca|durante|espalda|rodillas|hombros|cadera|piernas|glúteos|sentadilla|zancada|elevación|extensión|flexión|jalón|remo|plancha|puente|pecho|mancuerna|mancuernas|barra|polea|máquina|tumbado|sentado|gemelos)\b/.test(s)) return "es";
   if (/\b(the|and|with|your|keep|hold|lower|raise|return|position|feet|shoulder|width|back|chest|arms|legs|dumbbell|barbell|cable|machine|bench|lying|seated|standing|grip|pull|push)\b/.test(s)) return "en";
   if (/\b(le|la|les|des|avec|pour|vous|maintenez|puis|position)\b/.test(s)) return "fr";
   if (/\b(der|die|das|und|mit|für|halte|beuge|strecke)\b/.test(s)) return "de";
