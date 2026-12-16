@@ -291,7 +291,7 @@ async function loadFriendProfile(id){
    for(const muscle of MUSCLE_MAP){const value=friendCounts[muscle.group]||0;if(value)friendState[muscle.id]={intensity:Math.min(10,Math.max(1,Math.round(value/friendMax*10))),selected:false};}
    const friendAtlasHost=friendMap.querySelector('.friend-muscle-map');
    const friendAtlasMount=document.createElement('div');friendAtlasMount.className='muscle-atlas';friendAtlasMount.setAttribute('aria-label','Mapa muscular da conexão');friendAtlasHost.appendChild(friendAtlasMount);
-   new BodyChart(friendAtlasMount,{view:ViewSide.BOTH,bodyState:friendState,showViewLabel:true,interactive:false,intensityColor:value=>value===0?'#DDE3DF':value<4?'#B9D7F0':value<7?'#E9B15D':'#D77A2D',labels:{chart:()=>'Mapa muscular',viewLabel:view=>view===ViewSide.FRONT?'Frente':'Costas',regionName:muscle=>muscle.name,intensity:value=>'Intensidade '+value}});
+   if(window.MAAnatomy3D?.render)window.MAAnatomy3D.render(friendAtlasMount,friendExercises,'male');else friendAtlasMount.innerHTML='<p class="muted small">Mapa anatômico indisponível no momento.</p>';
    const friendNames={Chest:'Peito',Back:'Costas',Shoulders:'Ombros',Arms:'Braços',Abdominals:'Abdômen',Legs:'Pernas'};
    const friendSorted=Object.keys(friendCounts).filter(k=>friendCounts[k]>0).sort((a,b)=>friendCounts[b]-friendCounts[a]);
    friendMap.querySelector('.friend-muscle-legend').innerHTML=friendSorted.length?friendSorted.map(k=>'<span><i style="background:'+(friendCounts[k]/friendMax>.66?'#D77A2D':friendCounts[k]/friendMax>.33?'#E9B15D':'#B9D7F0')+'"></i>'+friendNames[k]+' · '+friendCounts[k]+'</span>').join(''):'<span>Esta conexão ainda não tem exercícios registrados para o mapa.</span>';
